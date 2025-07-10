@@ -18,6 +18,12 @@ Challenges Faced
 * Understanding separation of goals: Clarified that we are not copying MindGraph but instead learning from its design principles.
 * Design drift: Early pivot points needed restructuring after syncing with the team’s current goals
 
+Pivot Points Summary
+* Switch from REBEL to LLMs: Drop REBEL and rule-based methods; instead, use API-based LLMs (e.g., OpenRouter, Gemini) via LangChain for triple extraction.
+* GraphRAG-style architecture: Combine a graph-based store (in-memory Dict for now) with FAISS for hybrid querying — structure + semantic.
+* Predicate refinement via entailment: Use existing notebooks to implement threshold-based predicate selection and clustering before inserting into the graph.
+* Entity linking before storage: Store both raw and entity-linked triples; perform linking before FAISS/graph insertion for traceability and debugging.
+
 Next steps:
 * Implement API-based LLM extraction using LangChain (OpenRouter/Gemini) instead of local models
 * Build a GraphRAG-style hybrid retriever with FAISS + in-memory graph (Dict-based)
