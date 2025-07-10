@@ -10,23 +10,23 @@ The framework also introduces the use of semantic embeddings, LLMs, and vector s
 
 Current Pipeline Status (Baseline)
 * Text Extraction: Pull raw text from Wikipedia pages via API/dumps.
-* Entity & Relation Extraction: Transformer-based model (e.g., REBEL) extracts (subject, predicate, object) candidates.
+* Entity & Relation Extraction: Transformer-based model (REBEL) extracts (subject, predicate, object) candidates.
 * Entity Linking (modular):
 * * DBpedia Lookup API
 * * DBpedia Spotlight
 * * Redis-based lookup
-* * GENRE (HuggingFace) via script or pipeline
-* Predicate Matching: Vector similarity (FAISS) matches extracted relations to DBpedia predicates.
+* * GENRE (HuggingFace)
+* Predicate Matching: Vector similarity matches extracted relations to DBpedia predicates.
 * Triple Construction: Combine linked entities and matched predicates into RDF-style triples.
 * Export: Outputs stored in CSV format; initial support for RDF export.
 
 Goals for GSoC 2025
 
 * Scale & Optimize - Make entity/relation extraction and linking fast and lightweight, capable of processing a lot of entities reliably.
-* Predicate Generation - When no matching DBpedia predicate is found, enable the system to suggest new predicates—enhancing schema coverage.
+* Predicate Generation - When no matching DBpedia predicate is found, enable the system to suggest new predicates.
 * Ontology-Based Validation - Implement rigorous checks against ontology schema (e.g., type agreements, domain/range validity) to eliminate inconsistent triples.
 * Relation Categorization - Add semantic labeling (e.g., causal, hierarchical, symmetric) to extracted relations, improving context-awareness.
-* RDF Export Enhancements - Fully support clean export of validated triples in RDF/Turtle, facilitating downstream consumption and KG integration.
+* Entity Linking Integration – Build a unified entity linking pipeline that combines multiple strategies, ranks candidates, and selects the best option
 
 Architecture:
 ![NEF Architecture](https://github.com/user-attachments/assets/d5638af0-7d53-40fa-9c52-e9d150eeaa09)
