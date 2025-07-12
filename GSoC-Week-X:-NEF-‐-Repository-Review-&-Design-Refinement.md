@@ -25,7 +25,7 @@ Pivot Points Summary
 * Entity linking before storage: Store both raw and entity-linked triples; perform linking before FAISS/graph insertion for traceability and debugging.
 
 Next steps:
-* Implement API-based LLM extraction using LangChain (OpenRouter/Gemini) instead of local models
-* Build a GraphRAG-style hybrid retriever with FAISS + in-memory graph (Dict-based)
+* Implement API-based LLM extraction (OpenRouter/Gemini) instead of local models
+* Look into: Redis-based entity candidate store
 * Refine predicate suggestion logic using entailment + thresholding from existing notebooks
 * Improve entity linking and use linked context to enhance triple extraction and avoid duplicates
