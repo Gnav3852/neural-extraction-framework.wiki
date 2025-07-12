@@ -41,6 +41,7 @@ This week, I focused on expanding NEF’s triple extraction capabilities by inte
 # Reflection
 
 Gemini enables higher semantic quality and flexibility, while offloading model hosting burden.
+
 Entity linking remains a bottleneck GENRE is not very effective, and try a new neuro-symbolic disambiguation flow:
 * NER via spaCy
 * Candidate retrieval via Redis index
