@@ -47,5 +47,5 @@ Entity linking remains a bottleneck GENRE is not very effective, and try a new n
 * LLM-based final disambiguation
 
 # Next Steps
-Integrate Gemini fully into the pipeline (move code from end-to-end.py to RelationExtraction folder)
-Understand new neuro-symbolic flow and implement using Redis
+* Integrate Gemini fully into the pipeline (move code from end-to-end.py to RelationExtraction folder)
+* Understand new neuro-symbolic flow and implement using Redis
