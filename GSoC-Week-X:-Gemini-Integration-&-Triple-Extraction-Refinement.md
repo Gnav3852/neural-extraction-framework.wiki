@@ -38,10 +38,14 @@ This week, I focused on expanding NEF’s triple extraction capabilities by inte
 | Washington | Located in    | USA            | https://dbpedia.org/resource/Washington,_D.C.            | http://dbpedia.org/ontology/locatedInArea  | https://dbpedia.org/resource/List_of_USA_Gymnastics_national_champions |
 | USA       | President of  | Barack Obama   | https://dbpedia.org/resource/List_of_USA_Gymnastics_national_champions | http://dbpedia.org/ontology/president      | https://dbpedia.org/resource/Barack_Obama   |
 
-# Reflection & Next Steps
+# Reflection
 
 Gemini enables higher semantic quality and flexibility, while offloading model hosting burden.
 Entity linking remains a bottleneck GENRE is not very effective, and try a new neuro-symbolic disambiguation flow:
 * NER via spaCy
 * Candidate retrieval via Redis index
 * LLM-based final disambiguation
+
+#Next Steps
+Integrate Gemini fully into the pipeline (move code from end-to-end.py to RelationExtraction folder)
+Understand new neuro-symbolic flow and implement using Redis
