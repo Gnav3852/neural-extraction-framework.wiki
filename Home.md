@@ -1,4 +1,4 @@
-Project Summary
+# Project Summary
 
 The goal of this project is to develop a Neural Extraction Framework for predicate resolution of wiki links among entities in Wikipedia articles.
 
@@ -8,7 +8,7 @@ The framework also introduces the use of semantic embeddings, LLMs, and vector s
 
 
 
-Current Pipeline Status (Baseline)
+## Current Pipeline Status (Baseline)
 * Text Extraction: Pull raw text from Wikipedia pages via API/dumps.
 * Entity & Relation Extraction: Transformer-based model (REBEL) extracts (subject, predicate, object) candidates.
 * Entity Linking (modular):
@@ -20,7 +20,7 @@ Current Pipeline Status (Baseline)
 * Triple Construction: Combine linked entities and matched predicates into RDF-style triples.
 * Export: Outputs stored in CSV format; initial support for RDF export.
 
-Goals for GSoC 2025
+## Goals for GSoC 2025
 
 * Scale & Optimize - Make entity/relation extraction and linking fast and lightweight, capable of processing a lot of entities reliably.
 * Predicate Generation - When no matching DBpedia predicate is found, enable the system to suggest new predicates.
@@ -28,5 +28,5 @@ Goals for GSoC 2025
 * Relation Categorization - Add semantic labeling (e.g., causal, hierarchical, symmetric) to extracted relations, improving context-awareness.
 * Entity Linking Integration – Build a unified entity linking pipeline that combines multiple strategies, ranks candidates, and selects the best option
 
-Architecture:
+## Architecture:
 ![NEF Architecture](https://github.com/user-attachments/assets/d5638af0-7d53-40fa-9c52-e9d150eeaa09)
