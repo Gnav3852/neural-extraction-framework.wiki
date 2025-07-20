@@ -24,9 +24,9 @@ This week, I focused on expanding NEF’s triple disambiguation capabilities by 
 * Candidate Predicate URIs - From relation_similarity.py
 
 ## Output
-* subject_URI - Selected DBpedia URI for subject
-* predicate_URI - Selected DBpedia ontology property URI
-* object_URI - Selected DBpedia URI for object
+* `subject_URI `- Selected DBpedia URI for subject
+* `predicate_URI `- Selected DBpedia ontology property URI
+* `object_URI `- Selected DBpedia URI for object
 
 ## Reflection
 
