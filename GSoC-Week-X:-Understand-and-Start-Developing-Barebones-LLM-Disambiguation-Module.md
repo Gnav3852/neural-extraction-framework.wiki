@@ -21,7 +21,7 @@ This week, I focused on expanding NEF’s triple disambiguation capabilities by 
 
 * Original Text - Extracted with SPARQL
 * Candidate Entity URIs - Mocked, from Redis in future
-* Candidate Predicate URIs - From relation_similarity.py
+* Candidate Predicate URIs - From `relation_similarity.py`
 
 ## Output
 * `subject_URI `- Selected DBpedia URI for subject
