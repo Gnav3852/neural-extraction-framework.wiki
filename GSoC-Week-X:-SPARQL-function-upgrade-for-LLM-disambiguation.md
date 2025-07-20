@@ -8,9 +8,9 @@ This week, I focused on expanding NEF’s LLM disambiguation accuracy by upgradi
 
 ## Collector Enhancements - New Functions 
 
-* get_sentences_with_entities(article_text, subject, object_entity) - Extracts only sentences containing both subject and object using NLTK.
-* get_predicates_between(subject_uri, object_uri) - Returns all ontology-based predicates connecting two URIs (excludes wikiPageWikiLink).
-* get_entity_types(entity_uri) - Returns a filtered list of DBpedia ontology classes for a given entity URI.
+* `get_sentences_with_entities(article_text, subject, object_entity)` - Extracts only sentences containing both subject and object using NLTK.
+* `get_predicates_between(subject_uri, object_uri)` - Returns all ontology-based predicates connecting two URIs (excludes wikiPageWikiLink).
+* `get_entity_types(entity_uri)` - Returns a filtered list of DBpedia ontology classes for a given entity URI.
 
 ## Result:
 
