@@ -13,8 +13,6 @@ This week, I focused on expanding NEF’s triple disambiguation capabilities by 
 
 * Structured disambiguation flow for subject, predicate, and object
 * Supports candidate predicate generation via vector similarity
-* Uses focused sentence context extracted from Wikipedia
-* Type-aware selection using DBpedia ontology constraints
 * Modular and testable design
 
 ## Pipeline Inputs
