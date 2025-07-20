@@ -30,7 +30,7 @@ This week, I focused on expanding NEF’s triple disambiguation capabilities by 
 
 ## Reflection
 
-This initial neuro-symbolic disambiguation setup lays a strong foundation compared to earlier hard-coded or rule-based methods. By incorporating predicate embeddings, Wikipedia context, and LLM-based reasoning, we now have a working prototype that can intelligently select subject, predicate, and object URIs — a major step up from our previous approach.
+This initial neuro-symbolic disambiguation setup lays a strong foundation compared to earlier hard-coded or rule-based methods. By incorporating predicate embeddings, Wikipedia context, and LLM-based reasoning, we now have a prototype that can select subject, predicate, and object URIs.
 
 While not yet fully integrated with real entity linking (Redis), this pipeline proves that LLM disambiguation works reliably when given structured inputs. Local models like REBEL struggled with hallucination and rigidity. In contrast, Gemini provides semantically grounded, structured outputs.
 
