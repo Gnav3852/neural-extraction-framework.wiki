@@ -2,8 +2,8 @@ This week, I focused on expanding NEF’s LLM disambiguation accuracy by upgradi
 
 ## Summary
 
-* File Modified: RelationExtraction/collector.py
-* File Added: RelationExtraction/test_collector_functions.py
+* File Modified: `RelationExtraction/collector.py`
+* File Added: `RelationExtraction/test_collector_functions.py`
 * Purpose: Provide contextual and semantic context to support LLM disambiguation with cleaner inputs and validation layers.
 
 ## Collector Enhancements - New Functions 
