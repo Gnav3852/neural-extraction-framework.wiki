@@ -4,12 +4,7 @@ This week, I focused on expanding NEF’s triple disambiguation capabilities by 
 
 * File Added: `RelationExtraction/test_llm_disambiguation_input.py`
 * Created context string for Gemini to use
-* Purpose: Simulates a full disambiguation pass
-
-## Features:
-
 * Structured disambiguation flow for subject, predicate, and object
-* Supports candidate predicate generation via vector similarity
 * Modular and testable design
 
 ## Pipeline Inputs
