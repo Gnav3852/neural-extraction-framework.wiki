@@ -4,10 +4,7 @@ This week, I focused on expanding NEF’s triple disambiguation capabilities by 
 
 * File Added: `RelationExtraction/test_llm_disambiguation_input.py`
 * Created context string for Gemini to use
-* Purpose: Simulates a full disambiguation pass using:
-* * Wikipedia-derived text
-* * Predicate candidate search (ontosim_search)
-* * Gemini API for final URI selection
+* Purpose: Simulates a full disambiguation pass
 
 ## Features:
 
