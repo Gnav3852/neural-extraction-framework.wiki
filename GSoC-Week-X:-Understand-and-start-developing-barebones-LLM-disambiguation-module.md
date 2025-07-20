@@ -34,7 +34,7 @@ This initial neuro-symbolic disambiguation setup lays a strong foundation compar
 
 While not yet fully integrated with real entity linking (Redis), this pipeline proves that LLM disambiguation works reliably when given structured inputs. Local models like REBEL struggled with hallucination and rigidity. In contrast, Gemini provides semantically grounded, structured outputs.
 
-There’s more to be done, including full Redis integration, prompt tuning, and evaluation. But this represents a major milestone toward a robust, end-to-end triple extraction system.
+There’s more to be done, including full Redis integration, prompt tuning, and evaluation. But this a good starting point.
 
 ## Next Steps
 
