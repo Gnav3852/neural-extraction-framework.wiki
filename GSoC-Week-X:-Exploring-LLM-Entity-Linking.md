@@ -1,5 +1,12 @@
 This week, I starting working with the initial version of the Entity-Linking module. It is a standalone LLM-based pipeline for intelligent entity linking. This system handles name normalization, context-aware disambiguation, and DBpedia URI lookup using only Python and API-based tools. It’s ideal for scalable deployments when Redis not available and offers high accuracy thanks to Gemini’s semantic reasoning.
 
+## Overview
+File Added: `RelationExtraction/Entitylinking/test_entity_linking_integration.py`
+
+Module Added: `entity-linking-master`
+
+Purpose: Given a raw text mention (e.g., "Barack Obama"), retrieve top DBpedia entity candidates using Redis surface forms and redirects. This version expands the concept into a new LLM-powered entity linking module offering intelligent, context-aware disambiguation using Gemini and DBpedia APIs.
+
 ## Entity-Linking Pipeline
 
 ### Step 1 – Canonical Name Normalization
