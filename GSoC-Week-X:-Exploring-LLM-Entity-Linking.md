@@ -44,6 +44,7 @@ Tesla | Tesla is a leading electric car company | Tesla,_Inc. | company | 0.95 |
 
 ## Next Steps
 
+* Get better URI results
 * Compare against Redis
 * Integrate with Redis 
 * Use in Disambiguation Module
