@@ -5,7 +5,7 @@ File Added: `RelationExtraction/Entitylinking/test_entity_linking_integration.py
 
 Module Added: `entity-linking-master`
 
-Purpose: Given a raw text mention (e.g., "Barack Obama"), retrieve top DBpedia entity candidates using Redis surface forms and redirects. This version expands the concept into a new LLM-powered entity linking module offering intelligent, context-aware disambiguation using Gemini and DBpedia APIs.
+Purpose: Given a raw text mention (e.g., "Barack Obama"), retrieve top DBpedia entity candidates. This version expands the concept into a new LLM-powered entity linking module offering intelligent, context-aware disambiguation using Gemini and DBpedia APIs.
 
 ## Entity-Linking Pipeline
 
