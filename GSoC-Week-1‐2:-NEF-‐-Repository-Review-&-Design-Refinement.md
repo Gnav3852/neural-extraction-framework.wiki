@@ -1,4 +1,4 @@
-This week was focused on getting deeply familiar with the existing Neural Extraction Framework (NEF) repository and aligning my proposed changes with the current codebase. Major effort was spent on:
+This week was focused on getting deeply familiar with the existing Neural Extraction Framework (NEF) repository and aligning my proposed changes with the current codebase and refactor if needed. Major effort was spent on:
 
 ## Cloning and running the NEF repo locally
 * Successfully ran the core extraction pipeline.
