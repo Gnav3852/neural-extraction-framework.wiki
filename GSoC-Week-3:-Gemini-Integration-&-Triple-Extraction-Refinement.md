@@ -44,7 +44,7 @@ Gemini enables higher semantic quality and flexibility, while offloading model h
 
 Entity linking remains a bottleneck GENRE is not very effective, and try a new neuro-symbolic disambiguation flow:
 * NER via spaCy
-* Candidate retrieval via Redis index
+* Candidate retrieval via Redis index and SPARQL
 * LLM-based final disambiguation
 
 # Next Steps
