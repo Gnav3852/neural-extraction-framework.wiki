@@ -1,10 +1,10 @@
 This week, I focused on expanding NEF’s triple extraction capabilities by integrating Gemini 1.5 Pro as an API-based backend. The goal was to replace reliance on local models like REBEL and Llama with a scalable LLM API and compare performance across methods. This was due to the fact that these local models were not very powerful and were hallucinating
 
 # Gemini API Integration
-* File Added/Modified: GSoC24/end-2-end-use.py
-* New Function: extract_triples_with_gemini(text, api_key)
+* File Added/Modified: `GSoC24/end-2-end-use.py`
+* New Function: `extract_triples_with_gemini(text, api_key)`
 * Purpose: Uses Gemini 1.5 Pro to extract subject-predicate-object triples from raw text
-* Calls get_triple_from_triple() provide entity linking support
+* Calls `get_triple_from_triple()` provide entity linking support
 
 ## Features:
 * Structured JSON output
@@ -12,14 +12,14 @@ This week, I focused on expanding NEF’s triple extraction capabilities by inte
 * Integrated entity linking using DBpedia
 
 ## CLI Extension
-* Added CLI support to switch between extraction backends: **python end-2-end-use.py --method gemini --api_key YOUR_KEY --text "Einstein was born in Germany"**
+* Added CLI support to switch between extraction backends: `python end-2-end-use.py --method gemini --api_key YOUR_KEY --text "Einstein was born in Germany"`
 
 ## New arguments:
-* --method: One of ["llama", "gemini"]
-* --api_key: For authenticating Gemini usage
+* `--method`: One of ["llama", "gemini"]
+* `--api_key`: For authenticating Gemini usage
 
 ## Comparison Framework
-* File Added: GSoC24/relation_extraction_comparison.py
+* File Added: `GSoC24/relation_extraction_comparison.py`
 * Side-by-side triple comparison (Gemini vs. LLaMA)
 * CSV export of results
 
@@ -49,4 +49,4 @@ Entity linking remains a bottleneck GENRE is not very effective, and try a new n
 
 # Next Steps
 * Integrate Gemini fully into the pipeline (move code from end-to-end.py to RelationExtraction folder)
-* Understand new neuro-symbolic flow (SPARQL + LLM) and implement using Redis
+* Understand new neuro-symbolic flow and implement using Redis
