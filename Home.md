@@ -2,10 +2,9 @@
 
 The goal of this project is to develop a Neural Extraction Framework for predicate resolution of wiki links among entities in Wikipedia articles.
 
-This project aims to uncover implicit relationships between entities—those that are not currently captured by infoboxes or structured tables. By leveraging state-of-the-art neural models, this framework has the potential to generate millions of new RDF triples, significantly enriching DBpedia’s knowledge base. These triples can be released as part of a new dataset for public use, enabling deeper semantic understanding and more robust downstream applications.
+This project aims to uncover implicit relationships between entities—those that are not currently captured by infoboxes or structured tables. By leveraging SoTA neural models, this framework has the potential to generate millions of new RDF triples, significantly advancing DBpedia’s knowledge base. These triples can be released as part of a new dataset for public use, enabling deeper semantic understanding and more robust downstream applications.
 
 The framework also introduces the use of semantic embeddings, LLMs, and vector search (e.g., FAISS) to perform accurate, scalable, and ontology-aware extraction of unstructured knowledge.
-
 
 
 ## Current Pipeline Status (Baseline)
