@@ -11,7 +11,7 @@ Goal: Given input text, output resolved triples of the form (Subject_URI, Predic
 
 * Extract clean JSON (subject, predicate, object) triples from the input text using Gemini.
 
-* Resolve subjects and objects to DBpedia entity URIs via Redis surface-form lookup and entity-linking-master canonicalization, with a fallback to constructed URIs if needed.
+* Resolve subjects and objects to DBpedia entity URIs via Redis surface-form lookup
 
 * Ask Gemini to propose 1–5 DBpedia predicate URIs from the relation text (a closed-set shortlist is planned next).
 
