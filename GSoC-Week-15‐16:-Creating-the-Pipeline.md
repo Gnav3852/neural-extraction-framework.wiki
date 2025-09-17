@@ -21,7 +21,7 @@ Goal: Given input text, output resolved triples of the form (Subject_URI, Predic
 
 ## Chart
 
-<img src="https://github.com/user-attachments/assets/436aeaa1-baa2-4437-949a-c77c04def975" alt="NEF diagram" width="1000">
+
 
 ## Result
 
