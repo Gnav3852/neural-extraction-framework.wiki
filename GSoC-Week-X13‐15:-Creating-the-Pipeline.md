@@ -31,3 +31,5 @@ Goal: Given input text, output resolved triples of the form (Subject_URI, Predic
 ## Next Steps
 
 * Finetune pipeline for better triple extraction
+* Create webscraper to get local news to expand knowledge base
+* Benchmark the pipeline
