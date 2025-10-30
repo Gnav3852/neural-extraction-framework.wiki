@@ -64,9 +64,9 @@ This case demonstrates balanced precision and recall, NEF successfully captured 
 
 ## Possible solutions
 
-Subject–Object Inversion: A potential fix is to standardize all relations to active-voice predicates, ensuring triples consistently follow an agent-to-object direction
-Predicate Drift: Use similarity scoring or synonym dictionaries to align equivalent relations (“located in” ↔ “is part of”).
-Entity Mismatch: Normalize surface forms with lowercasing, punctuation removal, and KG-based canonical names.
-Duplicate Triples: Deduplicate by hashing (subject, predicate, object) before scoring or saving outputs.
-Latency: Batch Redis and FAISS lookups, and cache embeddings between runs to avoid repeated grounding.
-Ontology Noise: Filter predicate candidates to a controlled vocabulary (e.g., DBpedia or custom NEF ontology).
+* Subject–Object Inversion: A potential fix is to standardize all relations to active-voice predicates, ensuring triples consistently follow an agent-to-object direction
+* Predicate Drift: Use similarity scoring or synonym dictionaries to align equivalent relations (“located in” ↔ “is part of”).
+* Entity Mismatch: Normalize surface forms with lowercasing, punctuation removal, and KG-based canonical names.
+* Duplicate Triples: Deduplicate by hashing (subject, predicate, object) before scoring or saving outputs.
+* Latency: Batch Redis and FAISS lookups, and cache embeddings between runs to avoid repeated grounding.
+* Ontology Noise: Filter predicate candidates to a controlled vocabulary (e.g., DBpedia or custom NEF ontology).
