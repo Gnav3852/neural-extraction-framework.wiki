@@ -68,6 +68,7 @@ Overall this can be improved. Some patterns I noticed included Subject-Object In
 * GSoC 24 implementation - Old NEF with local models; Used these files as the base for the new NEF and the old GSoC24 folders contain the modular test files (example: test file for Redis, Triple Extraction, Disambiguation)
 * NEF Folder - This contains everything relevant to the final NEF implementation.
 * Entity-linking-master - Different apporach of entity linking using SPARQL which we swapped for Redis + embeddings.
+* Testfiles - More test files and first iterations of the pipeline
 
 ### Thank you all for an amazing summer of code!
 
