@@ -69,6 +69,7 @@ Overall this can be improved. Some patterns I noticed included Subject-Object In
 * NEF Folder - This contains everything relevant to the final NEF implementation.
 * Entity-linking-master - Different apporach of entity linking using SPARQL which we swapped for Redis + embeddings.
 * Testfiles - More test files and first iterations of the pipeline
+* Here is the pull request: https://github.com/dbpedia/neural-extraction-framework/pull/21
 
 ### Thank you all for an amazing summer of code!
 
