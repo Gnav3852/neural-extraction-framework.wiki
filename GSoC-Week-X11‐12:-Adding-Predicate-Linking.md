@@ -1,4 +1,4 @@
-This week I added predicate generation to NEF, allowing the system to align natural-language relations (e.g., “was born in”, “works at”) with the most appropriate DBpedia ontology predicates. The module uses Gemini embeddings to score and select candidate predicates from the ontology itself, ensuring that suggestions stay grounded in DBpedia’s schema. Each candidate URI is then validated through SPARQL checks before ranking. There are still a few edge cases to resolve, but all the main components are now connected and functioning together.
+This week I implemented the predicate embedding and retrieval module for NEF. It loads all DBpedia ontology predicates, generates 768-dimensional embeddings using Gemini’s embedding-001, and retrieves the best-matching predicates for relation phrases via cosine similarity. The system now produces stable, reusable embeddings and grounds relation alignment directly in the DBpedia schema.
 
 ## Overview
 
@@ -17,7 +17,7 @@ FIle Added: `GSoC25/NEF/Embeddings.py`
 
 * For each dbo: predicate, build an embedding text (localname + rdfs:label + rdfs:comment) to keep candidates grounded in the ontology.
 * Batch-embed with Gemini embedding-001, forcing a fixed output dimension (outputDimensionality=768) on every request.
-* *  This resolves prior dimension drift across batches/caches that caused shape errors during cosine similarity and ANN prep.
+* *  This resolves prior dimension drift across batches/caches that caused shape errors during cosine similarity.
 * *  Each batch is validated (count matches input; vectors are float32); any old caches with different dims are invalidated and re-embedded.
 * Persist artifacts for reuse:
 * * predicates.csv (URIs)
