@@ -1,4 +1,4 @@
-Pulled all the prototypes into a unified end-to-end NEF pipeline that now takes raw text to fully linked triples. The system connects every major stage — using Redis to fetch entity candidates, Gemini for triple extraction, and predicate embedding. At runtime, a text input flows through extraction, entity resolution, predicate alignment, and SPARQL validation, producing a clean, grounded triple ready for insertion into the knowledge graph.
+Pulled all the prototypes into a unified end-to-end NEF pipeline that now takes raw text to fully linked triples. The system connects every major stage: using Redis to fetch entity candidates, Gemini for triple extraction, and predicate embedding. At runtime, a text input flows through extraction, entity resolution, predicate alignment, and SPARQL validation, producing a clean, grounded triple ready for insertion into the knowledge graph.
 
 ## Overview
 
