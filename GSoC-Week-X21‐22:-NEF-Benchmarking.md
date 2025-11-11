@@ -14,7 +14,7 @@ Text2KgBench is a benchmark framework created for evaluating structured triple e
 
 `GT: {'sub': 'Guild Wars 2 : Heart of Thorns', 'rel': 'developer', 'obj': 'ArenaNet'}`
 
-`NEF: {'subject': 'guild wars 2: heart of thorns', 'rel': 'developer', 'object': 'arena net'}`
+`NEF: {'sub': 'guild wars 2: heart of thorns', 'rel': 'developer', 'obj': 'arena net'}`
 
 Text2KgBench provided a good starting point, but its formatting and entity representations differed significantly from NEF’s output. Entities were often written in different styles. These mismatches (capitalization, spacing) made fair evaluation difficult unless both systems referenced the same knowledge graph or normalization pipeline.
 
