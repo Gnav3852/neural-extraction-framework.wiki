@@ -1,4 +1,4 @@
-Pulled all the prototypes into a unified end-to-end NEF pipeline that now takes raw text to fully linked triples. The system connects every major stage — using Redis to fetch entity candidates, Gemini for triple extraction and predicate embedding, and the ontology index to retrieve and validate DBpedia predicates. At runtime, a text input flows through extraction, entity resolution, predicate alignment, and SPARQL validation, producing clean, grounded triples ready for insertion into the knowledge graph.
+Pulled all the prototypes into a unified end-to-end NEF pipeline that now takes raw text to fully linked triples. The system connects every major stage — using Redis to fetch entity candidates, Gemini for triple extraction, and predicate embedding. At runtime, a text input flows through extraction, entity resolution, predicate alignment, and SPARQL validation, producing a clean, grounded triple ready for insertion into the knowledge graph.
 
 ## Overview
 
@@ -9,15 +9,15 @@ Goal: Given input text, output resolved triples of the form (Subject_URI, Predic
 
 ## Workflow 
 
-* Extract triples: Use Gemini to generate clean JSON (subject, predicate_text, object) triples from raw text.
+* Extract triples: Use Gemini to generate clean JSON (subject, predicate, object) triples from raw text.
 
-* Resolve entities: Lookup subjects and objects in Redis to map surface forms to DBpedia entity URIs.
+* Resolve entities: Lookup subjects and objects in Redis to map surface forms to DBpedia entity URIs (Discard any triples that aren't grounded).
 
 * Retrieve predicates: Embed the relation text and query the precomputed DBpedia predicate embeddings to get top-K candidate URIs.
 
-* Disambiguate: Pass the top candidate predicates, relation text, and entity context to Gemini to choose the most semantically correct DBpedia predicate URI.
+* Disambiguate: Pass the top candidate predicates, relation text, and entities to Gemini to choose the most semantically correct DBpedia Triple URI.
 
-* Output: Emit the final resolved triple (Subject_URI, Predicate_URI, Object_URI).
+* Output: The final resolved triple (Subject_URI, Predicate_URI, Object_URI).
 
 ## Chart
 
@@ -31,5 +31,5 @@ Goal: Given input text, output resolved triples of the form (Subject_URI, Predic
 ## Next Steps
 
 * Finetune pipeline for better triple extraction
-* Create webscraper to get local news to expand knowledge base
+* Create web scraper to get local news to expand knowledge base
 * Benchmark the pipeline
