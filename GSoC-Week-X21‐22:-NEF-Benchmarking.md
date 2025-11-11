@@ -3,20 +3,20 @@ For the final weeks, I focused on evaluating NEF’s triple-extraction accuracy 
 ## Overview
 
 
-File Added: GSoC25/NEF/Bench.py
+File Added: `GSoC25/NEF/Bench.py`
 
-Folders Added: GSoC25/NEF/ground_truth and GSoC25/NEF/test
+Folders Added: `GSoC25/NEF/ground_truth` and `GSoC25/NEF/test`
 * Contains the Text2kgBench dataset and my NEF dataset.
 
 ## Text2KgBench
 
-Text2KgBench is a benchmark framework created for evaluating structured triple extraction systems by providing sentence-level inputs paired with ground-truth knowledge-graph triples across diverse domains. This is ideal for the NEF. So I started by important the test and ground truth files into the Repo. Then I created a script to take the test file and pass it through the NEF then compare it against the ground truth. It ended up being pretty messy as seen here:
+Text2KgBench is a benchmark framework created for evaluating structured triple extraction systems by providing sentence-level inputs paired with ground-truth knowledge-graph triples across diverse domains. This is ideal for the NEF. So I started by importing the test and ground truth files into the Repo. Then I created a script to take the test file and pass it through the NEF then compare it against the ground truth. It ended up being pretty messy as seen here:
 
 `GT: {'sub': 'Guild Wars 2 : Heart of Thorns', 'rel': 'developer', 'obj': 'ArenaNet'}`
 
 `NEF: {'subject': 'guild wars 2: heart of thorns', 'rel': 'developer', 'object': 'arena net'}`
 
-Text2KgBench provided a good starting point, but its formatting and entity representations differed significantly from NEF’s output. Entities were often written in inconsistent casing or tokenization styles. These mismatches (capitalization, spacing, surface forms) made fair evaluation difficult unless both systems referenced the same knowledge graph or normalization pipeline.
+Text2KgBench provided a good starting point, but its formatting and entity representations differed significantly from NEF’s output. Entities were often written in different styles. These mismatches (capitalization, spacing) made fair evaluation difficult unless both systems referenced the same knowledge graph or normalization pipeline.
 
 ## NEF-bench
 
@@ -47,11 +47,11 @@ This case demonstrates balanced precision and recall, NEF successfully captured 
 
 * Precision (0.36) — Roughly one-third of all extracted triples exactly matched a ground-truth triple. Most precision losses stemmed from overgeneration: NEF produced multiple semantically valid but lexically mismatched predicates (e.g., “founder” vs. “founded by”, “developer” vs. “creator”).
 
-* Recall (0.60) — NEF successfully recovered about 60 % of the facts present in ground truth. This indicates that the model is retrieving the right ideas but often using slightly different phrasing or entity forms that fail strict equality checks.
+* Recall (0.60) — NEF successfully recovered about 60 % of the facts present in ground truth. While much of the loss comes from differences in phrasing or entity formatting, some cases reflect genuine gaps where the model failed to identify certain relationships altogether.
 
-* F1 (0.45) — The harmonic mean reflects a good balance between recall and precision, suggesting that NEF understands most relationships but needs better normalization and filtering.
+* F1 (0.45) — The harmonic mean reflects a good balance between recall and precision, suggesting that NEF understands some but not all relationships but needs better normalization and filtering.
 
-* Latency (~96 s) — Each example took roughly 1½ minutes to process end-to-end. This is dominated by Redis grounding and embedding lookup overhead, not LLM reasoning time. Caching or batch embedding retrieval would likely reduce this by an order of magnitude.
+* Latency (~96 s) — Each example took roughly 1½ minutes to process end-to-end. This is dominated by Redis grounding (for newer entities) and embedding lookup overhead, not LLM reasoning time. Caching or batch embedding retrieval would likely reduce this by an order of magnitude.
 
 ## Takeaways 
 
@@ -60,13 +60,11 @@ This case demonstrates balanced precision and recall, NEF successfully captured 
 * Entity Mismatch: Same entity written differently (“grand theft auto” vs. “grand theft auto (series)") causes false negatives.
 * Duplicate Triples: NEF repeats high-confidence facts several times, lowering precision.
 * Latency: Repeated grounding and embedding lookups create long runtimes (~90 s per sentence).
-* Ontology Noise: Some odd predicates (“ist”, “leader party”) come from inconsistent ontology terms.
 
 ## Possible solutions
 
 * Subject–Object Inversion: A potential fix is to standardize all relations to active-voice predicates, ensuring triples consistently follow an agent-to-object direction
-* Predicate Drift: Use similarity scoring or synonym dictionaries to align equivalent relations (“located in” ↔ “is part of”).
+* Predicate Drift: Use similarity scoring or synonym dictionaries to align equivalent relations (“located in” = “is part of”).
 * Entity Mismatch: Normalize surface forms with lowercasing, punctuation removal, and KG-based canonical names.
 * Duplicate Triples: Deduplicate by hashing (subject, predicate, object) before scoring or saving outputs.
 * Latency: Batch Redis and FAISS lookups, and cache embeddings between runs to avoid repeated grounding.
-* Ontology Noise: Filter predicate candidates to a controlled vocabulary (e.g., DBpedia or custom NEF ontology).
