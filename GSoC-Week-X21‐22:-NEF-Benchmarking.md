@@ -45,7 +45,7 @@ This case demonstrates balanced precision and recall, NEF successfully captured 
 
 <img width="525" height="258" alt="image" src="https://github.com/user-attachments/assets/657e5b1f-1e71-4607-b9d8-b87617217a3f" />
 
-* Precision (0.36) — Roughly one-third of all extracted triples exactly matched a ground-truth triple. Most precision losses stemmed from overgeneration: NEF produced multiple semantically valid but lexically mismatched predicates (e.g., “founder” vs. “founded by”, “developer” vs. “creator”).
+* Precision (0.36) — Roughly one-third of all extracted triples exactly matched a ground-truth triple. Most precision losses stemmed from overgeneration.
 
 * Recall (0.60) — NEF successfully recovered about 60 % of the facts present in ground truth. While much of the loss comes from differences in phrasing or entity formatting, some cases reflect genuine gaps where the model failed to identify certain relationships altogether.
 
