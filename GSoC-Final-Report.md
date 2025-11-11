@@ -46,7 +46,7 @@ These we the stats:
 * F1 (0.45)
 * Latency (~96 s) 
 
-Overall this can be improved. Some patterns I noticed included Subject-Object Inversion, Predicate Drift, Slight entity mismatch, and latency issues. Here are my possible solutions about the current pipeline and how we can extended a bit.
+This can be improved. Some patterns I noticed included Subject-Object Inversion, Predicate Drift, Slight entity mismatch, and latency issues. Here are my possible solutions about the current pipeline and how we can extended a bit.
 
 
 ### Improvements
