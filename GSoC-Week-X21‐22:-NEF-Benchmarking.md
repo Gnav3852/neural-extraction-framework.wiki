@@ -39,7 +39,7 @@ NEF Response:
 
 Analysis:
 
-This case demonstrates balanced precision and recall, NEF successfully captured both correct relationships (“president” and “is part of”) while introducing a few redundant or semantically similar triples (“ist”, “first leader”). It highlights how the model often retrieves extra relational noise rather than missing facts — a sign that predicate-level filtering and canonicalization could significantly improve precision without hurting recall.
+This case demonstrates balanced precision and recall, NEF successfully captured both correct relationships (“president” and “is part of”) while introducing a few redundant or semantically similar triples (“ist”, “first leader”). It highlights how the model often retrieves extra relational noise rather than missing facts — a sign that predicate-level filtering and canonicalization could significantly improve precision without hurting recall. However, in certain cases the NEF fully misses the main idea which is a point of improvement.
 
 ## Overall Stats
 
