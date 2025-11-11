@@ -47,9 +47,9 @@ This case demonstrates balanced precision and recall, NEF successfully captured 
 
 * Precision (0.36) — Roughly one-third of all extracted triples exactly matched a ground-truth triple. Most precision losses stemmed from overgeneration a similar triple or a wrong one.
 
-* Recall (0.60) — NEF successfully recovered about 60 % of the facts present in ground truth. While much of the loss comes from differences in phrasing or entity formatting, some cases reflect genuine gaps where the model failed to identify certain relationships altogether.
+* Recall (0.60) — NEF successfully recovered about 60 % of the facts present in ground truth. While some of the loss comes from differences in phrasing or entity formatting, some cases reflect genuine gaps where the model failed to identify certain relationships altogether.
 
-* F1 (0.45) — The harmonic mean reflects a good balance between recall and precision, suggesting that NEF understands some but not all relationships but needs better normalization and filtering.
+* F1 (0.45) — The harmonic mean reflects a good balance between recall and precision, suggesting that NEF understands some but not all relationships but still needs better normalization and filtering.
 
 * Latency (~96 s) — Each example took roughly 1½ minutes to process end-to-end. This is dominated by Redis grounding (for newer entities) and embedding lookup overhead, not LLM reasoning time. Caching or batch embedding retrieval would likely reduce this by an order of magnitude.
 
