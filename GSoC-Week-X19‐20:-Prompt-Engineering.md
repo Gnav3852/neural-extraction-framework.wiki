@@ -2,7 +2,7 @@ This week I focused on prompt engineering for NEF’s RDF triple extraction modu
 
 ## Overview
 
-File Edited: `GSoC25/NEF/NEF.py
+File Edited: `GSoC25/NEF/NEF.py`
 
 ## About the prompts
 
