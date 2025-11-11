@@ -1,4 +1,4 @@
-This week I implemented the predicate embedding and retrieval module for NEF. It loads all DBpedia ontology predicates, generates 768-dimensional embeddings using Gemini’s embedding-001, and retrieves the best-matching predicates for relation phrases via cosine similarity. The system now produces stable, reusable embeddings and grounds relation alignment directly in the DBpedia schema.
+This week I implemented the predicate embedding and retrieval module for NEF. It loads all DBpedia ontology predicates, generates 768-dimensional embeddings using Gemini’s embedding-001, and retrieves the best-matching predicates for relation phrases via cosine similarity. The system now produces stable embeddings that grounds relations directly with the DBpedia schema.
 
 ## Overview
 
