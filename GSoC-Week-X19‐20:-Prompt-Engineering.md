@@ -10,7 +10,7 @@ Before:
 
 The initial version extracted surface-level triples directly from text but had several issues:
 * Ambiguous pronouns often led to incomplete or incorrect triples.
-* Output occasionally contained malformed or extra text.
+* Output occasionally contained unnormalized or extra text.
 <img width="470" height="170" alt="image" src="https://github.com/user-attachments/assets/7305f777-21d0-4b4f-a5b9-5d16830008e3" />
 
 
