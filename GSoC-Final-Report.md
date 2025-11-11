@@ -34,7 +34,7 @@ The Neural Extraction Framework (NEF) is a hybrid system for extracting structur
 
 Webscraper: Built an automated scraper that collects recent, high-quality article snippets across ten topic categories (e.g., ESPN, Pitchfork, Smithsonian Magazine, IGN, Atlas Obscura) using curated RSS feeds with Readability and BeautifulSoup. The cleaned and deduplicated text is saved to a unified CSV, which can then be fed into NEF to extract new triples and expand its knowledge graph.
 
-Benchmark Integration/Custom Dataset: Developed a Text2KgBench-inspired evaluation pipeline and a custom benchmark spanning twelve domains to assess NEF’s triple extraction accuracy. Each entry includes multiple ground-truth triples, enabling detailed evaluation of macro-precision, macro-recall, and latency across diverse contexts.
+Benchmark Integration/Custom Dataset: Developed a Text2KgBench-inspired evaluation pipeline and a custom benchmark spanning twelve domains to assess NEF’s triple extraction accuracy. Each entry includes multiple ground-truth triples, enabling detailed evaluation of precision, recall, and latency.
 
 ## Quality Check / Next Steps
 
