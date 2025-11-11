@@ -16,7 +16,7 @@ Text2KgBench is a benchmark framework created for evaluating structured triple e
 
 `NEF: {'sub': 'guild wars 2: heart of thorns', 'rel': 'developer', 'obj': 'arena net'}`
 
-Text2KgBench provided a good starting point, but its formatting and entity representations differed significantly from NEF’s output. Entities were often written in different styles. These mismatches (capitalization, spacing) made fair evaluation difficult unless both systems referenced the same knowledge graph or normalization pipeline.
+Text2KgBench provided a good starting point, but its formatting and entity representations differed significantly from NEF’s output. Entities were often written in different styles. These mismatches (capitalization, spacing) made fair evaluation difficult unless both systems referenced the same knowledge graph or normalization pipeline. While the capitalization can be solved through better prompting, there are many edge cases that a prompt cannot account for.
 
 ## NEF-bench
 
@@ -45,17 +45,17 @@ This case demonstrates balanced precision and recall, NEF successfully captured 
 
 <img width="525" height="258" alt="image" src="https://github.com/user-attachments/assets/657e5b1f-1e71-4607-b9d8-b87617217a3f" />
 
-* Precision (0.36) — Roughly one-third of all extracted triples exactly matched a ground-truth triple. Most precision losses stemmed from overgeneration a similar triple or a wrong one.
+* Precision (0.36): Roughly one-third of all extracted triples exactly matched a ground-truth triple. Most precision losses stemmed from overgeneration a similar triple or a wrong one.
 
-* Recall (0.60) — NEF successfully recovered about 60 % of the facts present in ground truth. While some of the loss comes from differences in phrasing or entity formatting, some cases reflect genuine gaps where the model failed to identify certain relationships altogether.
+* Recall (0.60): NEF successfully recovered about 60 % of the facts present in ground truth. While some of the loss comes from differences in phrasing or entity formatting, some cases reflect genuine gaps where the model failed to identify certain relationships altogether.
 
-* F1 (0.45) — The harmonic mean reflects a good balance between recall and precision, suggesting that NEF understands some but not all relationships but still needs better normalization and filtering.
+* F1 (0.45): The harmonic mean reflects a good balance between recall and precision, suggesting that NEF understands some but not all relationships but still needs better normalization and filtering.
 
-* Latency (~96 s) — Each example took roughly 1½ minutes to process end-to-end. This is dominated by Redis grounding (for newer entities) and embedding lookup overhead, not LLM reasoning time. Caching or batch embedding retrieval would likely reduce this by an order of magnitude.
+* Latency (~96 s): Each example took roughly 1½ minutes to process end-to-end. This is dominated by Redis grounding (for newer entities) and embedding lookup overhead, not LLM reasoning time. Caching or batch embedding retrieval would likely reduce this by an order of magnitude.
 
 ## Takeaways 
 
-* Subject–Object Inversion: Some triples are flipped (“Elon Musk — founder — SpaceX” vs. “SpaceX — founded by — Elon Musk”).
+* Subject/Object Inversion: Some triples are flipped (“Elon Musk, founder, SpaceX” vs. “SpaceX, founded by, Elon Musk”).
 * Predicate Drift: Similar meanings use different wording (“located in” vs. “is part of”).
 * Entity Mismatch: Same entity written differently (“grand theft auto” vs. “grand theft auto (series)") causes false negatives.
 * Duplicate Triples: NEF repeats high-confidence facts several times, lowering precision.
@@ -63,7 +63,7 @@ This case demonstrates balanced precision and recall, NEF successfully captured 
 
 ## Possible solutions
 
-* Subject–Object Inversion: A potential fix is to standardize all relations to active-voice predicates, ensuring triples consistently follow an agent-to-object direction
+* Subject/Object Inversion: A potential fix is to standardize all relations to active-voice predicates, ensuring triples consistently follow an agent-to-object direction
 * Predicate Drift: Use similarity scoring or synonym dictionaries to align equivalent relations (“located in” = “is part of”).
 * Entity Mismatch: Normalize surface forms with lowercasing, punctuation removal, and KG-based canonical names.
 * Duplicate Triples: Deduplicate by hashing (subject, predicate, object) before scoring or saving outputs.
