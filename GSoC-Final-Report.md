@@ -48,13 +48,12 @@ These we the stats:
 
 This can be improved. Some patterns I noticed included Subject-Object Inversion, Predicate Drift, Slight entity mismatch, and latency issues. Here are my possible solutions about the current pipeline and how we can extended a bit.
 
-
 ### Improvements
 
-* Active-voice canon: Normalize all relations to agent→object direction.
-* Entity canon: Lowercase, de-punctuate, and map to canonical KG labels.
+* Active-voice canon: Normalize all relations to subject -> object direction.
+* Entity canon: Map entities to other Knowledge graphs
 * De-dup: Hash (subject, predicate, object) before scoring/saving.
-* Speed: Batch + cache Redis/FAISS; reuse embeddings across examples.
+* Speed: Start using FAISS and batch certain stages
 
 ### Extensions
 
@@ -65,7 +64,7 @@ This can be improved. Some patterns I noticed included Subject-Object Inversion,
 
 ## What Code Was Merged? The GSoC25 folder.
 
-* GSoC 24 implementation - Old NEF with local models; Used these files as the base for the new NEF and the old GSoC24 folders contain the modular test files (example: test file for Redis, Triple Extraction, Disambiguation)
+* GSoC 24 implementation - Old NEF with local models; Used these files as the base for the new NEF and the old GSoC24 folders contain the modular test files used in context to GSoC25 (example: test file for Redis, Triple Extraction, Disambiguation)
 * NEF Folder - This contains everything relevant to the final NEF implementation.
 * Entity-linking-master - Different apporach of entity linking using SPARQL which we swapped for Redis + embeddings.
 * Testfiles - More test files and first iterations of the pipeline
